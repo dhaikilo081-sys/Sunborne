@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.sunborne.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["TravelMixin", "FlightPoseMixin", "FlightTiltMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

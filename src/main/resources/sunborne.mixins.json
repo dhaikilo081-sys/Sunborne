@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.sunborne.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": ["PlayerEntityMixin", "NetworkHandlerAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
