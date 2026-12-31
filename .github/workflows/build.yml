@@ -1,29 +1,16 @@
-name: Build Sunborne
-
-on:
-  push:
-  workflow_dispatch:
-
+name: build
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-
-      - name: Build mod
-        run: chmod +x gradlew && ./gradlew build
-
-      - name: Upload JAR
-        uses: actions/upload-artifact@v4
+          java-version: 17
+      - run: chmod +x gradlew && ./gradlew build
+      - uses: actions/upload-artifact@v4
         with:
           name: sunborne-jar
           path: build/libs/*.jar
-          if-no-files-found: error
